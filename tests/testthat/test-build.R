@@ -60,6 +60,23 @@ test_that("source build setup accept args and/or parameterized helpers", {
   )
   expect_true("--no-manual" %in% res$args)
 
+  # expect `manual=TRUE` without pdflatex to add --no-manual flag
+  expect_message(
+    res <- without_latex({
+      build_setup_source(
+        file.path(testthat::test_path(), "testDummy"),
+        file.path(tempdir(), "testDummyBuild"),
+        vignettes = FALSE,
+        manual = TRUE,
+        clean_doc = FALSE,
+        args = c(),
+        needs_compilation = FALSE
+      )
+    }),
+    "pdflatex not found"
+  )
+  expect_true("--no-manual" %in% res$args)
+
   expect_silent(
     res <- build_setup_source(
       file.path(testthat::test_path(), "testDummy"),

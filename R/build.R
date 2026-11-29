@@ -299,6 +299,7 @@ build_setup_source <- function(
   if (!no_manual && !has_latex()) {
     message("pdflatex not found! Not building PDF manual.")
     manual <- FALSE
+    args <- unique(c(args, "--no-manual"))
   }
 
   if (needs_compilation && (vignettes || manual)) {
